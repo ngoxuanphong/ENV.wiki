@@ -8,6 +8,7 @@
 |getReward      |np.float64     | state           |int              |                  |
 |getActionSize  |None           |                 |int              |                  |
 |getStateSize   |None           |                 |int              |                  |
+
 ## Run environment
 ### Basic agent
 ```python
@@ -21,6 +22,7 @@ def Agent(state, agent_data):
     action = np.random.choice(actions)
     return arr_action[idx], agent_data
 ```
+[Example](https://github.com/ngoxuanphong/ENV/tree/main/Agent)
 ### Import one env
 ```python
 from setup import make
