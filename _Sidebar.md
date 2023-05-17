@@ -1,7 +1,7 @@
 - [🛖 Home](Home)
 - [🧭 Environments](Environments)
 - [🤖 Using ENV](Using)
-- [🎮 Contact](Contact)
+- [🎮 Contact us](Contact)
 - [🎁 Contributing](Contributing)
 
 - - -
