@@ -1,22 +1,14 @@
 ##  FUNCTION
 
-    * Agent(state, agent_data):
-        input: state, data
-        output: action(int), data
-    * getValidActions(state): 
-        input: state(np.float64)
-        output: np.array valid action in turn of Environment
-    * getReward(state):
-        input: state(np.float64)
-        output: -1, 0, 1
-    * getActionSize():
-        input: None
-        output: int, count of array action size of Env
-    * getStateSize():
-        input: None
-        output: int, count of array state size of Env
 
-## Run environment:
+|Function       |Input          |Input Description|Ouput            |Output Description|
+|:-------       |:-----------   |:-----------     |:----------      |:----------       |
+|Agent          |np.float64, any| state,data agent|int, any         |                  |
+|getValidActions|np.float64     | state           |np.float64       |                  |
+|getReward      |np.float64     | state           |int              |                  |
+|getActionSize  |None           |                 |int              |                  |
+|getStateSize   |None           |                 |int              |                  |
+## Run environment
 ### Basic agent
 ```python
 from numba import njit
