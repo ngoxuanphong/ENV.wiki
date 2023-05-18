@@ -1,4 +1,4 @@
-# Contributing to Auto-GPT
+# Contributing
 
 ## Getting Started
 
