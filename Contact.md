@@ -1,1 +1,1 @@
-Contact us: [Mail](quynhtrang.vis@gmail.com)
+Contact us: quynhtrang.vis@gmail.com
