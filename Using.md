@@ -3,11 +3,11 @@
 
 |Function       |Input          |Input Description|Ouput            |Output Description|
 |:-------       |:-----------   |:-----------     |:----------      |:----------       |
-|Agent          |np.float64, any| state,data agent|int, any         |                  |
-|getValidActions|np.float64     | state           |np.float64       |                  |
-|getReward      |np.float64     | state           |int              |                  |
-|getActionSize  |None           |                 |int              |                  |
-|getStateSize   |None           |                 |int              |                  |
+|Agent          |np.float64, any| state,data agent|int, any         ||
+|getValidActions|np.float64     | state           |np.float64       |Valids Actions in current turn|
+|getReward      |np.float64     | state           |int              |1: win, 0:lose, -1: not done|
+|getActionSize  |None           |                 |int              |action size |
+|getStateSize   |None           |                 |int              |amount agent state size|
 
 ## Run environment
 ### Basic agent
