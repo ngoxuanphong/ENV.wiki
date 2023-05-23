@@ -29,47 +29,23 @@ lúc kết thúc game:
 * State của agent ở các vị trí khác nhau phải có chung một cách biểu diễn
 
 ## 2. Xây dựng các hàm trong hệ thống
-### 2.1  initEnv
-* Đầu vào: không.
-* Đầu ra: Một hoặc nhiều array (tùy thuộc vào thiết kế env trong phần 1a.).
-* Trả về env ở trạng thái ban đầu.
-### 2.2  getAgentState
-* Đầu vào: env.
-* Đầu ra: array, float64.
-* Trả về state như đã thiết kế trong phần 1c.
-### 2.3  getActionSize
-* Đầu vào: không.
-* Đầu ra: int64.
-* Trả về giá trị bằng tổng số action có thể thực hiện.
-### 2.4  getValidActions
-* Đầu vào: state.
-* Đầu ra: array có độ dài bằng getActionSize(), int64.
-* Trả về array, giá trị bằng 1 tại những action có thể thực hiện được, còn lại bằng 0.
-### 2.5  stepEnv
-* Đầu vào: env, action.
-* Đầu ra: env mới.
-* Trả về env ở trạng thái mới sau khi áp dụng action.
-### 2.6  getAgentSize
-* Đầu vào: không.
-* Đầu ra: int64.
-* Trả về giá trị bằng tổng số Agent tham gia đấu.
-### 2.7  checkEnded
-* Đầu vào: env.
-* Đầu ra: int64.
-* Trả về giá trị, -1 nếu chưa kết thúc game, từ 0 đến getAgentSize()-1 nếu có người chiến
-thắng (giá trị chỉ định người chiến thắng).
-### 2.8  getReward
-* Đầu vào: env.
-* Đầu ra: int64.
-* Trả về giá trị, -1 nếu chưa kết thúc game, từ 0 đến getAgentSize()-1 nếu có người chiến
-thắng (giá trị chỉ định người chiến thắng).
-### 2.9  getStateSize
-* Đầu vào: không.
-* Đầu ra: int64.
-* Trả về giá trị bằng độ dài của state.
-### 2.10  one_game
-### 2.11  n_games
-### 2.12  Run
+
+|Function       |Input          |Input Description|Ouput            |Output Description|
+|:-------       |:-----------   |:-----------     |:----------      |:----------       |
+|initEnv        |None           | np.array 1D     | np.array 1D     |env ở trạng thái ban đầu|
+|getAgentState  |np.array 1D    | env hiện tại    | np.array 1D     |state agent ở trạng thái hiện tại|
+|stepEnv        |np.array 1D    | env hiện tại    | np.array 1D     |env ở trạng thái mới sau khi áp dụng action|
+|getValidActions|np.float64     | state           |np.float64       |Action có thể hành động|
+|getReward      |np.float64     | state           |int              |1: win, 0: loss, -1: Chưa kết thúc|
+|getActionSize  |None           |                 |int              |Tổng số action|
+|getStateSize   |None           |                 |int              |Size của state array|
+|getAgentSize   |None           |                 |int              |tổng số Agent tham gia đấu|
+|checkEnded     |np.array 1D    |env              |int              |-1 chưa kết thúc game, 0 -> n: index của người thắng|
+|one_game       |               |                 |                 |Một ván chơi|
+|n_games        |               |                 |                 |n ván chơi, n là số ván ở đầu vào|
+|Run            |Agent, int, any, int|Agent, số trận chơi, file data agent, level|                 |Hàm để bắt đầu sử dụng hệ thống|
+
+
 
 ## 3. Test lại hệ thống
 ### 3.1 Test bằng hàm trong hệ thống
