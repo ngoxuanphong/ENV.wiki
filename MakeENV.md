@@ -49,6 +49,19 @@ lúc kết thúc game:
 
 ## 3. Test lại hệ thống
 ### 3.1 Test bằng hàm trong hệ thống
+Đây là thủ tục bắt buộc để kiểm tra sau khi làm một hệ thống
+Hàm trả về thông tin đúng sai các quy định của hệ thống, nếu có lỗi sẽ trả ra các lỗi đang có
+Các bài test đang có trong hệ thống:
+- Check độ dài State thay đổi trong quá trình chạy
+- Check độ dài Actions thay đổi trong quá trình chạy
+- Check đâu ra có đúng tiêu chuẩn 0, 1 hay không
+- Check State âm
+- Check chạy với agent numba và không numba
+- Check số trận kết thúc khác với tổng số ván chơi
+- Check số trận thắng khi dùng getReward với số ván thắng khi trả ra khi dùng numba_main_2
+- Check getValidActions không bị lỗi khi nhập state bất kỳ
+
+#### 3.1.1 import check_env
 ```python 
 from setup import make
 from tests.CheckEnv import check_env
@@ -56,7 +69,14 @@ from tests.CheckEnv import check_env
 env = make("RockPaperScissors")
 print(check_env(env))
 ```
-Hàm trả về thông tin đúng sai các quy định của hệ thống, nếu có lỗi sẽ trả ra các lỗi đang có
+#### 3.1.2 test bằng pytest
+trên terminal
+```
+pip install pytest
+pytest
+```
+
+
 ### 3.2 Test bằng cách mô phỏng lại trực tiếp
 Khi code một hệ thống mới, có thể test lại bằng cách mô phỏng lại một ván chơi gồm n người chơi với nhau, kiểm tra lại luật chơi
 
