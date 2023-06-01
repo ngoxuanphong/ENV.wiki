@@ -1,5 +1,5 @@
 # TỔNG HỢP HƯỚNG DẪN CODE HỆ THỐNG
-Link git hệ thống mẫu: [Mẫu](https://github.com/ngoxuanphong/ENV/tree/main/Base/Splendor_v2)
+Link git hệ thống mẫu: [RockPaperScissors](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors)
 ## 1. Thiết kế mô phỏng environment, actions và state
 ### 1. Environment (env)
 * Chứa thông tin về tất cả các yếu tố có trong game. Có thể hiểu env giống như góc nhìn
@@ -11,7 +11,7 @@ chơi và trạng thái của toàn bộ người chơi.
 Tìm hiểu và quan sát những người khác chơi game để bước đầu xác định các thông tin
 cần phải mô phỏng trong env.
 
-### 2. Actions và game flow diagram
+### 2. Actions
 * Actions:
  Gồm tất các cả các hành động mà Agent có thể thực hiện trong game.
  Khi thiết kế, các actions được kí hiệu là các số tự nhiên tăng dần, bắt đầu từ 0
@@ -49,4 +49,17 @@ lúc kết thúc game:
 
 ## 3. Test lại hệ thống
 ### 3.1 Test bằng hàm trong hệ thống
-### 3.2 Test bằng cách viết hệ thống đồ hoạ
+```python 
+from setup import make
+from tests.CheckEnv import check_env
+
+env = make("RockPaperScissors")
+print(check_env(env))
+```
+Hàm trả về thông tin đúng sai các quy định của hệ thống, nếu có lỗi sẽ trả ra các lỗi đang có
+### 3.2 Test bằng cách mô phỏng lại trực tiếp
+Khi code một hệ thống mới, có thể test lại bằng cách mô phỏng lại một ván chơi gồm n người chơi với nhau, kiểm tra lại luật chơi
+
+### 3.3 Test lại bằng hệ thống đồ hoạ
+- Tạo một hệ thống mô phỏng đồ hoạ theo [hướng dẫn](https://github.com/ngoxuanphong/ENV/wiki/MakeGraphics)
+- Kiểm tra lại một ván game
