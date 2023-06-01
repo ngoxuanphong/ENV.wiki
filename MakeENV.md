@@ -17,10 +17,6 @@ cần phải mô phỏng trong env.
  Khi thiết kế, các actions được kí hiệu là các số tự nhiên tăng dần, bắt đầu từ 0
 cho đến n-1, với n là “tổng số actions có thực hiện trong game”.
 
-* Game flow diagram: thể hiện mối quan hệ giữa env và actions, từ khi bắt đầu game đến
-lúc kết thúc game:
-  Với env đã biết thì Agent có thể thực hiện những actions nào.
-  Với mỗi action thì env sẽ thay đổi như thế nào.
 
 ### 3. State
 * Là trạng thái của env mà Agent có thể quan sát được.
