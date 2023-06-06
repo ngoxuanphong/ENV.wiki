@@ -79,3 +79,39 @@ Khi code một hệ thống mới, có thể test lại bằng cách mô phỏng
 ### 3.3 Test lại bằng hệ thống đồ hoạ
 - Tạo một hệ thống mô phỏng đồ hoạ theo [hướng dẫn](https://github.com/ngoxuanphong/ENV/wiki/MakeGraphics)
 - Kiểm tra lại một ván game
+
+## 4. Quy trình xây dựng một hệ thống
+(Ví dụ cụ thể với RockPaperScissors hay RPS)
+### 4.1 Tìm hiểu luật chơi và hiểu game:
+- Cần nắm được các tình huống có thể xảy ra trong game từ cơ bản đến phức tạp
+> Đối với RPS có luật chơi rất đơn giản, các người chơi sẽ đưa ra lựa chọn (kéo, búa, bao) và so sánh với nhau: Kéo sẽ thắng bao, bao sẽ thắng búa, búa sẽ thắng kéo. Còn nếu 2 người chơi đưa ra lựa chọn giống nhau thì hòa và tiếp tục chơi lượt mới đến khi tìm được người chiến thắng.
+### 4.2 Thiết kế, xây dựng các array (env, state, actions):
+- `env`: Các thành phần trong game dưới góc nhìn của người quan sát trận đấu (người biết tất cả mọi thứ về trận đấu – không phải người chơi)
+- `state`: Các thành phần của game dưới góc nhìn của người đang chơi (thông tin này được lấy từ env)
+- `actions`: Tất cả những hành động có thể mà người chơi có thể thực hiện khi chơi.
+- _Tùy vào đặc thù mỗi game mà chúng ta có thể đưa ra các thành phần trong env, state, actions sao cho hệ thống có thể luân chuyển dễ dàng giữa các phần, dễ viết code và vẫn giữ đúng bản chất của trò chơi, đặc biệt từ những thành phần đó phải tái hiện lại được ván đấu thông qua hệ thống đồ họa. --> có thể vẽ sơ đồ khối để mô tả hoạt động của hệ thống game mà bạn muốn thiết kế để có cái nhìn tổng quan trước khi bắt đầu code._
+> **Cụ thể, đối với game RPS:**
+> - `env`: người quan sát trận đấu sẽ biết được: Lựa chọn của tất cả người chơi, số lượng lượt đã chơi, đang đến lượt chơi của ai, người chiến thắng, trò chơi kết thúc chưa…
+> - `state`: người chơi sẽ biết được lựa chọn của họ và đến phase so sánh thì sẽ biết lựa chọn của cả đối phương, …
+> - `action`: người chơi có thể đưa ra 3 sự lựa chọn: Kéo, búa, bao…
+> - Đó là những yếu tố cơ bản nhất, tiếp theo chúng ta cần tổng hợp chúng dưới dạng các array và bổ sung thêm vài yếu tố nữa để hệ thống có thể hoạt động dễ dàng. (xem [README](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors/README.md) )
+> * _Tại sao lại có thêm **action confirm** ( action = 3)_: Khi người chơi nhận được state mà chỉ thực hiện được **confirm**, khi đó cho phép người chơi biết được lựa chọn của tất cả mọi người, kết quả của lượt đấu này, hơn nữa là state này sẽ giúp hệ thống đồ họa hiện thị ra những thông tin đó giúp quan sát ván đấu đầy đủ hơn. Nếu không có action này thì người chơi sẽ chỉ nhận state ở phase lựa chọn kéo, búa, bao (không được phép biết lựa chọn của đối phương).
+### 4.3 Viết code theo format với thiết kế đã xây dựng:
+Link git hệ thống mẫu: [RockPaperScissors](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors)
+- `initEnv()`: Khởi tạo trạng thái ban đầu (env) của trò chơi.
+- `getAgentState(env)`: trả về array State, thông tin state được lấy từ trạng thái của trò chơi (env) tại thời điểm lấy. 
+> - **Chú ý:** state là trạng thái trò chơi dưới góc nhìn của người chơi
+> - **Env và state là khác nhau**: Env thì luôn biết được những lựa chọn mà người chơi đưa ra, nhưng state thì chỉ đến phase so sánh thì mới có thể biết đối phương đưa ra lựa chọn nào.
+- `getValidActions(state)`: trả về array validActions (chỉ chứa những giá trị 0, 1 – với validActions[k] = 1 thì hành động k có thể thực hiện ngược lại thì = 0), người chơi đưa ra những hành động có thể thực hiện tại state nhận được. 
+> Cụ thể, ở phase đưa ra lựa chọn, người chơi có thể chọn một trong các hành động: Lựa chọn kéo, búa, bao… (validActions = [1, 1, 1, 0] ) ; còn ở phase xác nhận thì người chơi chỉ có thể thực hiện hành động confirm (validActions = [0, 0, 0, 1] )
+- `stepEnv(action, env)`: Từ action nhận được, phương thức này sẽ thực hiện trò chơi theo hành động đó (tức biến đổi env) để đưa ra trạng thái env mới. Đây là một hàm khó tạo nhất trong hệ thống, cần sự am hiểu trò chơi để có thể đưa ra đầy đủ các trường hợp giúp trò chơi hoạt động đúng.
+> Cụ thể, khi hành động là 0 or 1 or 2 (lựa chọn kéo, búa, bao) thì ta phải xem hiện tại là lượt chơi của ai (hay tìm người đưa ra hành động) sau đó nhớ lựa chọn của người chơi đó. Sau khi xong thì phải chuyển sang người chơi khác …
+- `checkEnded(env)`: trả về một số là số thứ tự của người chơi chiến thắng. ( -1 là game chưa kết thúc, 0… n là người chơi chiến thắng)
+- `getReward(state)`: trả về một giá trị để thể người chơi ứng với state này có chiến thắng hay không ( -1 là game chưa kết thúc, 0 là thua, 1 là thắng)
+- `one_game(…)`: Từ những hàm đã xây dựng trên, sẽ được dùng để thực thi 1 ván của trò chơi. 
+> Cụ thể hơn, đầu tiên là khởi tạo trạng thái trò chơi bằng initEnv(), sau đó cho thực hiện vòng lặp while với điều kiện dừng khi trò chơi vượt quá giới hạn nào đó (trong RPS, t giới hạn số lượt chơi < 100). Cho mỗi người chơi nhận state, đưa ra hành động, sau đó môi trường nhận hành động và biến đổi… cứ như vậy đến khi tìm được người chiến thắng thì thoát khỏi vòng lặp. Cuối cùng hệ thống cần yêu cầu mỗi người chơi thực hiện một turn cuối, và hàm này trả về người chiến thắng.
+- `n_games(…)`: thực hiện n ván chơi và trả ra số trận thắng của agent p0. 
+> `List_other` là array sắp xếp lại vị trí của các agent trong đó agent p0 có giá trị -1 , các agent khác có giá trị là 1…n ( ví dụ List_other = [-1, 1, 2, 3] or [ 1, 3, -1, 2] … đối với hệ thống game 4 người chơi, trong RPS thì List_other = [-1, 1] or [1, -1] ).
+- `Phần còn lại` thì hầu hết các hệ thống đều cơ bản là như nhau, nhưng chúng ta cũng nên cần chú ý kiểm tra vì có thể có sự khác biệt ở một vài điểm ( ví dụ số lượng agent và perData truyền vào n_game là khác nhau).
+### Để hiểu rõ hơn bạn đọc cần xem kĩ hệ thống mẫu, và nếu có bất kì thắc mắc nào hãy gửi tới chúng tôi để được giải đáp sớm nhất.
+
