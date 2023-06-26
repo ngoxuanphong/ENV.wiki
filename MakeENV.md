@@ -1,117 +1,114 @@
-# TỔNG HỢP HƯỚNG DẪN CODE HỆ THỐNG
-Link git hệ thống mẫu: [RockPaperScissors](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors)
-## 1. Thiết kế mô phỏng environment, actions và state
-### 1. Environment (env)
-* Chứa thông tin về tất cả các yếu tố có trong game. Có thể hiểu env giống như góc nhìn
-của người quản trò (trọng tài) đứng ngoài quan sát, có thể thấy được trạng thái của bàn
-chơi và trạng thái của toàn bộ người chơi.
-* Mô phỏng env dưới dạng một hoặc nhiều array để phù hợp với việc sử dụng thư viện
-“python numba” tối ưu thời gian chạy.
-* Thiết kế env như nào?
-Tìm hiểu và quan sát những người khác chơi game để bước đầu xác định các thông tin
-cần phải mô phỏng trong env.
+# Guide to code Game System
+Ex: RockPaperScissors.
+
+## I. Environment, action and state design.
+### 1. Environment(env)
+- Contains information about all the elements present in the game. The `env` can be understood as the perspective of the game master (referee) standing outside, observing the game, and being able to see the state of the board and the state of all players.
+- Simulate the `env` as one or multiple arrays to optimize runtime using the `numba` library.
+- How should the `env` be designed? Study and observe other players in the game to initially determine the information that needs to be simulated in the `env`."
 
 ### 2. Actions
-* Actions:
- Gồm tất các cả các hành động mà Agent có thể thực hiện trong game.
- Khi thiết kế, các actions được kí hiệu là các số tự nhiên tăng dần, bắt đầu từ 0
-cho đến n-1, với n là “tổng số actions có thực hiện trong game”.
-
+- Consist of all the actions that an Agent can perform in the game.
+- Denote: $\Lambda = \{0,1,...,n-1\}$ where $\Lambda$ is the action space and n is the total number of actions in the game.
 
 ### 3. State
-* Là trạng thái của env mà Agent có thể quan sát được.
-* Mô phỏng bằng duy nhất một numpy array, một chiều.
-* Về các dữ liệu có tính chất phân loại khi đưa từ env vào state
-* State của agent ở các vị trí khác nhau phải có chung một cách biểu diễn
+- The state of the environment that the *Agent* can observe.
+- Simulated using a single numpy array, one-dimensional, containing data with categorical properties when passed from the environment to the state.
+- *States* of the agent at different positions must have a common representation.
 
-## 2. Xây dựng các hàm trong hệ thống
+## II.Function design in ENV
 
 |Function       |Input          |Input Description|Ouput            |Output Description|
 |:-------       |:-----------   |:-----------     |:----------      |:----------       |
-|initEnv        |None           | np.array 1D     | np.array 1D     |env ở trạng thái ban đầu|
-|getAgentState  |np.array 1D    | env hiện tại    | np.array 1D     |state agent ở trạng thái hiện tại|
-|stepEnv        |np.array 1D    | env hiện tại    | np.array 1D     |env ở trạng thái mới sau khi áp dụng action|
-|getValidActions|np.float64     | state           |np.float64       |Action có thể hành động|
-|getReward      |np.float64     | state           |int              |1: win, 0: loss, -1: Chưa kết thúc|
-|getActionSize  |None           |                 |int              |Tổng số action|
-|getStateSize   |None           |                 |int              |Size của state array|
-|getAgentSize   |None           |                 |int              |tổng số Agent tham gia đấu|
-|checkEnded     |np.array 1D    |env              |int              |-1 chưa kết thúc game, 0 -> n: index của người thắng|
-|one_game       |               |                 |                 |Một ván chơi|
-|n_games        |               |                 |                 |n ván chơi, n là số ván ở đầu vào|
-|Run            |Agent, int, any, int|Agent, số trận chơi, file data agent, level|                 |Hàm để bắt đầu sử dụng hệ thống|
+|initEnv        |None           | np.array 1D     | np.array 1D     |initialize env|
+|getAgentState  |np.array 1D    | current env    | np.array 1D     |State agent at current time step|
+|stepEnv        |np.array 1D    | current env    | np.array 1D     |Change the env after applied action|
+|getValidActions|np.float64     | state           |np.float64       |Valid actions that agent can take |
+|getReward      |np.float64     | state           |int              |1: win, 0: loss, -1: not done|
+|getActionSize  |None           |                 |int              |Shape of action space|
+|getStateSize   |None           |                 |int              |Shape of the state|
+|getAgentSize   |None           |                 |int              |Number of agent in the game|
+|checkEnded     |np.array 1D    |env              |int              |-1: not done, $0 \rightarrow n$: winner's index|
+|one_game       |               |                 |                 |Play one game|
+|n_games        |               |                 |                 |Play n games, n defined by user|
+|Run            |Agent, int, any, int|Agent, number_of_games, file_data_agent, level|                 |The main function to use Env|
 
+## III. Environment testing
+### 3.1 Testing with ENV's built in function
+This is a mandatory procedure to verify after creating a system that returns the correct information about the system's rules, and if there are any errors, it will return the existing errors. The following test cases are available in the system:
 
+- Check for changes in *State* length during runtime.
+- Check for changes in *Actions* length during runtime.
+- Check if the output conforms to the standards of 0 or 1.
+- Check for negative *State* values.
+- Check for running with agent `numba` and without `numba`.
+- Check if the number of completed matches differs from the total number of games played.
+- Check if the number of winning matches using getReward matches the number of wins returned by `env.run()`.
+- Check if `env.getValidActions()` doesn't produce errors when given any state."
 
-## 3. Test lại hệ thống
-### 3.1 Test bằng hàm trong hệ thống
-Đây là thủ tục bắt buộc để kiểm tra sau khi làm một hệ thống
-Hàm trả về thông tin đúng sai các quy định của hệ thống, nếu có lỗi sẽ trả ra các lỗi đang có
-Các bài test đang có trong hệ thống:
-- Check độ dài State thay đổi trong quá trình chạy
-- Check độ dài Actions thay đổi trong quá trình chạy
-- Check đâu ra có đúng tiêu chuẩn 0, 1 hay không
-- Check State âm
-- Check chạy với agent numba và không numba
-- Check số trận kết thúc khác với tổng số ván chơi
-- Check số trận thắng khi dùng getReward với số ván thắng khi trả ra khi dùng numba_main_2
-- Check getValidActions không bị lỗi khi nhập state bất kỳ
+#### 3.1.1 Import `check_env`
 
-#### 3.1.1 import check_env
-```python 
+```python
 from setup import make
 from tests.CheckEnv import check_env
 
 env = make("RockPaperScissors")
 print(check_env(env))
 ```
-#### 3.1.2 test bằng pytest
-trên terminal
+
+#### 3.1.2 Test with pytest
+
+In terminal:
 ```
 pip install pytest
 pytest
 ```
 
+### 3.2 Testing with live game.
+When coding a new environment, it can be test by play some games in real life and check the rule.
 
-### 3.2 Test bằng cách mô phỏng lại trực tiếp
-Khi code một hệ thống mới, có thể test lại bằng cách mô phỏng lại một ván chơi gồm n người chơi với nhau, kiểm tra lại luật chơi
+### 3.3 Testing with Graphic system
+- Create an graphic env with guide
+- Test a game.
 
-### 3.3 Test lại bằng hệ thống đồ hoạ
-- Tạo một hệ thống mô phỏng đồ hoạ theo [hướng dẫn](https://github.com/ngoxuanphong/ENV/wiki/MakeGraphics)
-- Kiểm tra lại một ván game
+## IV. The process of building a system
 
-## 4. Quy trình xây dựng một hệ thống
-(Ví dụ cụ thể với RockPaperScissors hay RPS)
-### 4.1 Tìm hiểu luật chơi và hiểu game:
-- Cần nắm được các tình huống có thể xảy ra trong game từ cơ bản đến phức tạp
-> Đối với RPS có luật chơi rất đơn giản, các người chơi sẽ đưa ra lựa chọn (kéo, búa, bao) và so sánh với nhau: Kéo sẽ thắng bao, bao sẽ thắng búa, búa sẽ thắng kéo. Còn nếu 2 người chơi đưa ra lựa chọn giống nhau thì hòa và tiếp tục chơi lượt mới đến khi tìm được người chiến thắng.
-### 4.2 Thiết kế, xây dựng các array (env, state, actions):
-- `env`: Các thành phần trong game dưới góc nhìn của người quan sát trận đấu (người biết tất cả mọi thứ về trận đấu – không phải người chơi)
-- `state`: Các thành phần của game dưới góc nhìn của người đang chơi (thông tin này được lấy từ env)
-- `actions`: Tất cả những hành động có thể mà người chơi có thể thực hiện khi chơi.
-- _Tùy vào đặc thù mỗi game mà chúng ta có thể đưa ra các thành phần trong env, state, actions sao cho hệ thống có thể luân chuyển dễ dàng giữa các phần, dễ viết code và vẫn giữ đúng bản chất của trò chơi, đặc biệt từ những thành phần đó phải tái hiện lại được ván đấu thông qua hệ thống đồ họa. --> có thể vẽ sơ đồ khối để mô tả hoạt động của hệ thống game mà bạn muốn thiết kế để có cái nhìn tổng quan trước khi bắt đầu code._
-> **Cụ thể, đối với game RPS:**
-> - `env`: người quan sát trận đấu sẽ biết được: Lựa chọn của tất cả người chơi, số lượng lượt đã chơi, đang đến lượt chơi của ai, người chiến thắng, trò chơi kết thúc chưa…
-> - `state`: người chơi sẽ biết được lựa chọn của họ và đến phase so sánh thì sẽ biết lựa chọn của cả đối phương, …
-> - `action`: người chơi có thể đưa ra 3 sự lựa chọn: Kéo, búa, bao…
-> - Đó là những yếu tố cơ bản nhất, tiếp theo chúng ta cần tổng hợp chúng dưới dạng các array và bổ sung thêm vài yếu tố nữa để hệ thống có thể hoạt động dễ dàng. (xem [README](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors/README.md) )
-> * _Tại sao lại có thêm **action confirm** ( action = 3)_: Khi người chơi nhận được state mà chỉ thực hiện được **confirm**, khi đó cho phép người chơi biết được lựa chọn của tất cả mọi người, kết quả của lượt đấu này, hơn nữa là state này sẽ giúp hệ thống đồ họa hiện thị ra những thông tin đó giúp quan sát ván đấu đầy đủ hơn. Nếu không có action này thì người chơi sẽ chỉ nhận state ở phase lựa chọn kéo, búa, bao (không được phép biết lựa chọn của đối phương).
-### 4.3 Viết code theo format với thiết kế đã xây dựng:
-Link git hệ thống mẫu: [RockPaperScissors](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors)
-- `initEnv()`: Khởi tạo trạng thái ban đầu (env) của trò chơi.
-- `getAgentState(env)`: trả về array State, thông tin state được lấy từ trạng thái của trò chơi (env) tại thời điểm lấy. 
-> - **Chú ý:** state là trạng thái trò chơi dưới góc nhìn của người chơi
-> - **Env và state là khác nhau**: Env thì luôn biết được những lựa chọn mà người chơi đưa ra, nhưng state thì chỉ đến phase so sánh thì mới có thể biết đối phương đưa ra lựa chọn nào.
-- `getValidActions(state)`: trả về array validActions (chỉ chứa những giá trị 0, 1 – với validActions[k] = 1 thì hành động k có thể thực hiện ngược lại thì = 0), người chơi đưa ra những hành động có thể thực hiện tại state nhận được. 
-> Cụ thể, ở phase đưa ra lựa chọn, người chơi có thể chọn một trong các hành động: Lựa chọn kéo, búa, bao… (validActions = [1, 1, 1, 0] ) ; còn ở phase xác nhận thì người chơi chỉ có thể thực hiện hành động confirm (validActions = [0, 0, 0, 1] )
-- `stepEnv(action, env)`: Từ action nhận được, phương thức này sẽ thực hiện trò chơi theo hành động đó (tức biến đổi env) để đưa ra trạng thái env mới. Đây là một hàm khó tạo nhất trong hệ thống, cần sự am hiểu trò chơi để có thể đưa ra đầy đủ các trường hợp giúp trò chơi hoạt động đúng.
-> Cụ thể, khi hành động là 0 or 1 or 2 (lựa chọn kéo, búa, bao) thì ta phải xem hiện tại là lượt chơi của ai (hay tìm người đưa ra hành động) sau đó nhớ lựa chọn của người chơi đó. Sau khi xong thì phải chuyển sang người chơi khác …
-- `checkEnded(env)`: trả về một số là số thứ tự của người chơi chiến thắng. ( -1 là game chưa kết thúc, 0… n là người chơi chiến thắng)
-- `getReward(state)`: trả về một giá trị để thể người chơi ứng với state này có chiến thắng hay không ( -1 là game chưa kết thúc, 0 là thua, 1 là thắng)
-- `one_game(…)`: Từ những hàm đã xây dựng trên, sẽ được dùng để thực thi 1 ván của trò chơi. 
-> Cụ thể hơn, đầu tiên là khởi tạo trạng thái trò chơi bằng initEnv(), sau đó cho thực hiện vòng lặp while với điều kiện dừng khi trò chơi vượt quá giới hạn nào đó (trong RPS, t giới hạn số lượt chơi < 100). Cho mỗi người chơi nhận state, đưa ra hành động, sau đó môi trường nhận hành động và biến đổi… cứ như vậy đến khi tìm được người chiến thắng thì thoát khỏi vòng lặp. Cuối cùng hệ thống cần yêu cầu mỗi người chơi thực hiện một turn cuối, và hàm này trả về người chiến thắng.
-- `n_games(…)`: thực hiện n ván chơi và trả ra số trận thắng của agent p0. 
-> `List_other` là array sắp xếp lại vị trí của các agent trong đó agent p0 có giá trị -1 , các agent khác có giá trị là 1…n ( ví dụ List_other = [-1, 1, 2, 3] or [ 1, 3, -1, 2] … đối với hệ thống game 4 người chơi, trong RPS thì List_other = [-1, 1] or [1, -1] ).
-- `Phần còn lại` thì hầu hết các hệ thống đều cơ bản là như nhau, nhưng chúng ta cũng nên cần chú ý kiểm tra vì có thể có sự khác biệt ở một vài điểm ( ví dụ số lượng agent và perData truyền vào n_game là khác nhau).
-### Để hiểu rõ hơn bạn đọc cần xem kĩ hệ thống mẫu, và nếu có bất kì thắc mắc nào hãy gửi tới chúng tôi để được giải đáp sớm nhất.
+(Particularly with RockPaperScissors aka RPS)
 
+### 4.1 Learn the rules and understand the gameplay.
+- It is necessary to grasp all the possible situations that can occur in the game,from basic to complex.
+> In RPS, the rules are very simple. Players make choices (rock, paper, scissors) and compare them to each other: Rock beats scissors, scissors beats paper, and paper beats rock. If both players make the same choice, it's a tie, and the game continues with a new round until a winner is found.
+
+### 4.2 Design env, state and actions.
+
+- `env`: The components of the game from the perspective of an observer (someone who knows everything about the game but is not a player).
+- `state`: The components of the game from the perspective of the current player (this information is derived from the env).
+- `actions`: All the possible actions that a player can take while playing.
+- Depending on the nature of the game, we can define the components in env, state, and actions in a way that allows for easy transitioning between them, facilitates code writing, and accurately represents the essence of the game. It is especially important to recreate the gameplay through the graphics system. You can create a block diagram to illustrate the functioning of the game system you want to design, providing an overview before starting the coding process.
+
+> **Specifically, for the RPS game**:
+> `env`: Observers of the match will know the choices of all players, the number of rounds played, whose turn it is, the winner, and whether the game has ended or not.
+> `state`: Players will know their own choices and when it comes to the comparison phase, they will know the opponent's choice as well.
+> `action`: Players can make one of three choices: Rock, Paper, or Scissors.
+> These are the most basic elements. Next, we need to summarize them in the form of arrays and add a few more elements to make the system function easily. (Refer to the [README](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors/README.md))
+> *Why is there an additional **action confirm** (action = 3)?:* When a player receives a state that only allows them to perform the **confirm** action, it allows the player to know everyone's choices and the outcome of that round. Furthermore, this state will help the graphical system display that information, making the observation of the match more complete. Without this action, players would only receive the state in the phase of choosing Rock, Paper, or Scissors (without being allowed to know the opponent's choice).
+
+- ### 4.3 Writing code according to the designed format:
+Sample system git link: [RockPaperScissors](https://github.com/ngoxuanphong/ENV/tree/main/Base/RockPaperScissors)
+- `initEnv()`: Initializes the initial state (env) of the game.
+- `getAgentState(env)`: Returns an array State, which contains the state information retrieved from the game's current state (env) at the current time step.
+> - **Note:** State represents the game state from the player's perspective.
+> - **Env and state are different**: Env always knows the choices made by the player, while the state can only be determined after comparing to know the opponent's choice.
+- `getValidActions(state)`: Returns an array validActions (containing only values 0 and 1 – with validActions[k] = 1 if action k can be performed, otherwise 0), representing the actions that can be taken by the player at the given state.
+> Specifically, in the choice phase, the player can choose one of the actions: Rock, Paper, Scissors... (validActions = [1, 1, 1, 0]); while in the confirmation phase, the player can only perform the confirm action (validActions = [0, 0, 0, 1]).
+- `stepEnv(action, env)`: Given an action, this method performs the game based on that action (i.e., modifies the env) to generate a new state. This is the most complex function in the system, requiring a deep understanding of the game to handle all the cases and ensure the game operates correctly.
+> Specifically, when the action is 0, 1, or 2 (Rock, Paper, Scissors), we need to determine whose turn it currently is (or find the player who made the action) and remember the player's choice. After that, we need to switch to the other player...
+- `checkEnded(env)`: Returns a number indicating the winning player's index (-1 if the game has not ended, 0...n for the winning player).
+- `getReward(state)`: Returns a value indicating whether the player wins or loses based on the given state (-1 if the game has not ended, 0 for loss, 1 for win).
+- `one_game(...)`: Using the built-in functions, this function executes one round of the game.
+> Specifically, it first initializes the game state using initEnv(), then enters a while loop with a condition to stop the game after reaching a certain limit (in RPS, the limit is the number of plays < 100). For each player, they receive the state, make an action, and then the environment receives the action and modifies it... This continues until a winning player is found, at which point the loop is exited. Finally, the system asks each player to perform a final turn, and this function returns the winning player.
+- `n_games(...)`: Executes n number of the games and returns the number of victories for agent p0.
+> `List_other` is an array that rearranges the positions of the agents, where agent p0 has a value of -1, and other agents have values from 1 to n (e.g., List_other = [-1, 1, 2, 3] or [1, 3, -1, 2] ... for a 4-player game system, in RPS, List_other = [-1, 1] or [1, -1]).
+- `The remaining part` is mostly the same for most systems, but it is important to check for any differences that may exist in certain points (e.g., the number of agents and per_file).
+
+### For better understanding, readers should carefully review the sample system, and if there are any questions, please send them to us.
